@@ -143,6 +143,12 @@ Hybrid content-based and collaborative filtering engine using TF-IDF and cosine 
 
 <img src="https://github-readme-stats-woad-one-16.vercel.app/api/top-langs/?username=ArundeepSingh7&layout=compact&hide_border=true&cache_seconds=86400&title_color=D97742&text_color=231F20&bg_color=F5F1EA"/>
 
+<br/><br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/output/github-contribution-grid-snake-dark.svg"/>
+  <img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/output/github-contribution-grid-snake.svg" width="100%" alt="Contribution snake"/>
+</picture>
 
 </div>
 
