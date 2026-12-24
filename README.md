@@ -139,11 +139,10 @@ Hybrid content-based and collaborative filtering engine using TF-IDF and cosine 
 <div align="center">
 
 <img src="https://github-readme-stats-woad-one-16.vercel.app/api?username=ArundeepSingh7&show_icons=true&hide_border=true&count_private=true&cache_seconds=86400&title_color=D97742&icon_color=D97742&text_color=231F20&bg_color=F5F1EA" height="165"/>
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=ArundeepSingh7&hide_border=true&background=F5F1EA&ring=D97742&fire=D97742&currStreakLabel=231F20&sideLabels=231F20&currStreakNum=231F20&sideNums=231F20&dates=231F20" height="165"/>
+<img src="./streak.svg" height="165"/>
 
 <img src="https://github-readme-stats-woad-one-16.vercel.app/api/top-langs/?username=ArundeepSingh7&layout=compact&hide_border=true&cache_seconds=86400&title_color=D97742&text_color=231F20&bg_color=F5F1EA"/>
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=ArundeepSingh7&hide_border=true&cache_seconds=86400&bg_color=F5F1EA&color=231F20&line=D97742&point=D97742" width="100%"/>
 
 </div>
 
