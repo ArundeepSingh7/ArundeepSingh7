@@ -101,7 +101,8 @@ angles.push(40,40);rotationTimes.push(Math.max(.00001,month/12),1);
 const motionSvg='<g><animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="'+keyPoints+'" keyTimes="'+keyTimes+'" path="'+motion+'"/><g><animateTransform attributeName="transform" type="rotate" values="'+angles.join(';')+'" keyTimes="'+rotationTimes.join(';')+'" dur="12s" repeatCount="indefinite"/><path d="M0 0 L-8 -3 L-8 3Z" fill="#a66532"/><path d="M-8 -3 H-25 V3 H-8Z" fill="#dc843c" stroke="#a65a26"/></g></g>';
 const svg='<svg xmlns="http://www.w3.org/2000/svg" width="790" height="310" viewBox="0 0 790 310">'+
  defs.replace('</defs>',masks+'</defs>')+
- '<rect x="1" y="1" width="788" height="308" rx="13" fill="url(#paperShade)" stroke="#cdbda5"/>'+
+ '<rect x="1" y="1" width="788" height="308" rx="13" fill="#fffaf0" stroke="#cdbda5"/>'+
+ '<rect x="1" y="1" width="788" height="308" rx="13" fill="url(#paperShade)"/>'+
  '<rect x="3" y="3" width="784" height="304" rx="11" filter="url(#paper)" opacity=".065"/>'+
  '<rect x="2" y="2" width="786" height="306" fill="url(#paperWeave)" opacity=".6" rx="12"/>'+
  shade+'<g font-family="Georgia,serif"><text x="30" y="34" font-size="23" fill="#74421e">Contribution rhythm · '+year+'</text>'+
