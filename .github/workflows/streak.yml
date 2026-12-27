@@ -8,6 +8,8 @@ on:
     paths:
       - stats.mjs
       - activity.mjs
+      - pencil-activity.mjs
+      - pencil-defs.txt
       - refresh-links.mjs
       - streak.py
       - .github/workflows/streak.yml
@@ -24,7 +26,7 @@ jobs:
       - run: |
           node stats.mjs
           python3 streak.py
-          node activity.mjs
+          node pencil-activity.mjs
           node refresh-links.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
