@@ -24,12 +24,14 @@ async function search(endpoint, query) {
 
 let stars = 0;
 let repos = 0;
+const languageRepos = [];
 const profile = await get(`/users/${encodeURIComponent(user)}`);
 for (let page = 1; ; page++) {
   const items = await get(`/users/${encodeURIComponent(user)}/repos?type=owner&per_page=100&page=${page}`);
   for (const repo of items) {
     repos++;
     stars += repo.stargazers_count;
+    if (!repo.fork) languageRepos.push(repo.name);
   }
   if (items.length < 100) break;
 }
@@ -77,4 +79,29 @@ ${rows.map(([label, count], i) => `<text x="25" y="${65 + i * 26}" font-size="14
 ${ring}
 </g></svg>`;
 await writeFile('stats.svg', svg + '\n');
+const languageBytes = new Map();
+for (const repo of languageRepos) {
+  const languages = await get(`/repos/${encodeURIComponent(user)}/${encodeURIComponent(repo)}/languages`);
+  for (const [name, bytes] of Object.entries(languages)) {
+    languageBytes.set(name, (languageBytes.get(name) || 0) + bytes);
+  }
+}
+const top = [...languageBytes].sort((a, b) => b[1] - a[1]).slice(0, 6);
+const totalBytes = top.reduce((sum, [, bytes]) => sum + bytes, 0);
+const colors = { Python: '#3572a5', TypeScript: '#3178c6', JavaScript: '#f1e05a',
+  CSS: '#563d7c', HTML: '#e34c26', Shell: '#89e051', 'Jupyter Notebook': '#da5b0b',
+  Batchfile: '#c1e046', Java: '#b07219', C: '#555555', 'C++': '#f34b7d' };
+const color = name => colors[name] || '#8b949e';
+let offset = 25;
+const bars = top.map(([name, bytes]) => {
+  const width = totalBytes ? 325 * bytes / totalBytes : 0;
+  const bar = `<rect x="${offset}" y="64" width="${width}" height="9" fill="${color(name)}"/>`;
+  offset += width;
+  return bar;
+}).join('');
+const legends = top.map(([name, bytes], i) => {
+  const x = 25 + Math.floor(i / 3) * 165, y = 105 + (i % 3) * 26;
+  return `<circle cx="${x + 5}" cy="${y - 5}" r="5" fill="${color(name)}"/><text x="${x + 16}" y="${y}" font-size="12">${escapeXml(name)} ${(100 * bytes / totalBytes).toFixed(2)}%</text>`;
+}).join('');
+await writeFile('languages.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="375" height="205" viewBox="0 0 375 205"><rect width="375" height="205" rx="5" fill="#f5f1ea"/><g font-family="Segoe UI, Ubuntu, sans-serif" fill="#231f20"><text x="25" y="36" font-size="20" font-weight="600" fill="#d97742">Most Used Languages</text>${bars}${legends}</g></svg>\n`);
 console.log(JSON.stringify({ stars, commits, prs, issues, repos, grade }));

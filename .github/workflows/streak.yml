@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - stats.mjs
+      - refresh-links.mjs
       - streak.py
       - .github/workflows/streak.yml
 concurrency:
@@ -22,11 +23,12 @@ jobs:
       - run: |
           node stats.mjs
           python3 streak.py
+          node refresh-links.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stats.svg streak.svg
+          git add stats.svg streak.svg languages.svg README.md
           git diff --cached --quiet || (git commit -m "Update profile stats" && git push)

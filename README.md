@@ -138,10 +138,11 @@ Hybrid content-based and collaborative filtering engine using TF-IDF and cosine 
 
 <div align="center">
 
-<img src="./stats.svg" height="165" alt="GitHub public stats"/>
-<img src="./streak.svg" height="165"/>
-
-<img src="https://github-readme-stats-woad-one-16.vercel.app/api/top-langs/?username=ArundeepSingh7&layout=compact&hide_border=true&cache_seconds=86400&title_color=D97742&text_color=231F20&bg_color=F5F1EA"/>
+<!-- stats-cards-start -->
+<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/stats.svg?v=4f10eb17634c870b" height="165" alt="GitHub public stats"/>
+<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/streak.svg?v=2146b1509170f36e" height="165" alt="Contribution streak"/>
+<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/languages.svg?v=4a16de57cb0222c2" height="165" alt="Most used languages"/>
+<!-- stats-cards-end -->
 
 <br/><br/>
 
