@@ -139,17 +139,17 @@ Hybrid content-based and collaborative filtering engine using TF-IDF and cosine 
 <div align="center">
 
 <!-- stats-cards-start -->
-<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/stats.svg?v=eb0b01b5fe27f984" height="165" alt="GitHub public stats"/>
+<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/stats.svg?v=ae6d1079d8927006" height="165" alt="GitHub public stats"/>
 <img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/streak.svg?v=1d3435a0787403d7" height="165" alt="Contribution streak"/>
-<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/languages.svg?v=4a16de57cb0222c2" height="165" alt="Most used languages"/>
+<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/languages.svg?v=fd70f44fa27d324d" height="165" alt="Most used languages"/>
 <!-- stats-cards-end -->
 
 <br/><br/>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/output/github-contribution-grid-snake-dark.svg"/>
-  <img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/output/github-contribution-grid-snake.svg" width="100%" alt="Contribution snake"/>
-</picture>
+<!-- visuals-start -->
+<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/activity.svg?v=4ebd75fd339e9970" width="100%" alt="Weekly GitHub contribution activity"/>
+<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/neural-network.svg?v=3dd716af11b28cf3" width="100%" alt="Animated neural network"/>
+<!-- visuals-end -->
 
 </div>
 
