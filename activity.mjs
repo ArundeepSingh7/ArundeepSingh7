@@ -15,43 +15,49 @@ async function calendar() {
   return body.data.user.contributionsCollection.contributionCalendar.weeks.flatMap(w => w.contributionDays);
 }
 
-const days = (await calendar()).filter(d => d.date && d.contributionCount >= 0)
-  .sort((a, b) => a.date.localeCompare(b.date));
+const days = (await calendar()).filter(d => d.date && Number.isInteger(d.contributionCount) && d.contributionCount >= 0);
 if (!days.length) throw new Error('Empty contribution calendar');
-const weeks = new Map();
+const now = new Date();
+const months = Array.from({ length: 12 }, (_, i) => {
+  const date = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 11 + i, 1));
+  return { key: date.toISOString().slice(0, 7), date, count: 0 };
+});
+const lookup = new Map(months.map(m => [m.key, m]));
 for (const day of days) {
-  const date = new Date(day.date + 'T00:00:00Z');
-  const sunday = new Date(date);
-  sunday.setUTCDate(date.getUTCDate() - date.getUTCDay());
-  const key = sunday.toISOString().slice(0, 10);
-  weeks.set(key, (weeks.get(key) || 0) + day.contributionCount);
+  const month = lookup.get(day.date.slice(0, 7));
+  if (month && day.date <= now.toISOString().slice(0, 10)) month.count += day.contributionCount;
 }
-const data = [...weeks.entries()];
-const max = Math.max(4, ...data.map(([, count]) => count));
-const step = Math.ceil(max / 4);
-const ceiling = step * 4;
-const x = i => 62 + i * 804 / Math.max(1, data.length - 1);
-const y = n => 199 - n * 120 / ceiling;
-const points = data.map(([, n], i) => `${x(i).toFixed(1)} ${y(n).toFixed(1)}`);
-const line = 'M' + points.join(' L');
-const area = `${line} L${x(data.length - 1)} 199 L62 199 Z`;
-let grid = '';
+const total = months.reduce((sum, m) => sum + m.count, 0);
+const max = Math.max(1, ...months.map(m => m.count));
+const ceiling = Math.ceil(max / 4) * 4;
+const baseline = 270, height = 124;
+let grid = '', bars = '';
 for (let i = 0; i <= 4; i++) {
-  const value = step * i, pos = y(value);
-  grid += `<path d="M62 ${pos} H866" stroke="#dfd1c5" stroke-dasharray="3 5"/><text x="49" y="${pos + 4}" text-anchor="end" font-size="11" fill="#665b54">${value}</text>`;
+  const y = baseline - i * height / 4;
+  grid += `<path d="M55 ${y} H871" stroke="#e1d6cc" stroke-width="1"/><text x="44" y="${y + 4}" text-anchor="end" font-size="11" fill="#75665b">${ceiling * i / 4}</text>`;
 }
-let labels = '';
-for (const i of [...new Set([0, Math.round((data.length - 1) / 4), Math.round((data.length - 1) / 2), Math.round((data.length - 1) * .75), data.length - 1])]) {
-  const label = new Date(data[i][0] + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-  labels += `<text x="${x(i)}" y="222" text-anchor="${i === 0 ? 'start' : i === data.length - 1 ? 'end' : 'middle'}" font-size="12" fill="#665b54">${label}</text>`;
+for (const [i, m] of months.entries()) {
+  const x = 66 + i * 68, h = m.count * height / ceiling, top = baseline - h;
+  const label = m.date.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
+  const year = m.date.getUTCFullYear();
+  bars += `<rect x="${x}" y="146" width="42" height="124" rx="5" fill="#eee5dc"/>
+<rect x="${x}" y="${top}" width="42" height="${h}" rx="5" fill="url(#${i === 11 ? 'current' : 'bar'})"/>
+<text x="${x + 21}" y="${top - 7}" text-anchor="middle" font-size="12" font-weight="600" fill="#4d382b">${m.count}</text>
+<text x="${x + 21}" y="292" text-anchor="middle" font-size="12" fill="${i === 11 ? '#b94f20' : '#665b54'}">${label}</text>
+<text x="${x + 21}" y="307" text-anchor="middle" font-size="10" fill="#817166">${year}</text>`;
 }
-const total = days.reduce((sum, d) => sum + d.contributionCount, 0);
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250">
-<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d97742" stop-opacity=".35"/><stop offset="1" stop-color="#d97742" stop-opacity=".025"/></linearGradient></defs>
-<rect width="900" height="250" rx="12" fill="#f5f1ea"/>
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="326" viewBox="0 0 900 326">
+<defs>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9a273"/><stop offset="1" stop-color="#cb7040"/></linearGradient>
+<linearGradient id="current" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f39b5d"/><stop offset="1" stop-color="#b84e22"/></linearGradient>
+</defs>
+<rect width="900" height="326" rx="12" fill="#f5f1ea"/>
+<path d="M12 0 H888 Q900 0 900 12 V84 H0 V12 Q0 0 12 0Z" fill="#282320"/>
 <g font-family="Segoe UI,Arial,sans-serif">
-<text x="30" y="35" font-size="22" font-weight="600" fill="#231f20">GitHub Activity</text>
-<text x="870" y="34" text-anchor="end" font-size="13" fill="#80553f">${total} contributions · weekly totals</text>
-${grid}<path d="${area}" fill="url(#fill)"/><path d="${line}" fill="none" stroke="#d97742" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${labels}
+<text x="28" y="36" font-size="24" font-weight="600" fill="#fff5eb">GitHub Activity</text>
+<text x="28" y="61" font-size="14" fill="#dec4b2">Monthly contributions · last 12 calendar months</text>
+<text x="870" y="38" text-anchor="end" font-size="28" font-weight="700" fill="#f2a16d">${total}</text>
+<text x="870" y="61" text-anchor="end" font-size="12" fill="#dec4b2">Total contributions</text>
+${grid}${bars}
 </g></svg>\n`;
 await writeFile('activity.svg', svg);

@@ -8,7 +8,6 @@ on:
     paths:
       - stats.mjs
       - activity.mjs
-      - neural-network.svg
       - refresh-links.mjs
       - streak.py
       - .github/workflows/streak.yml

@@ -17,7 +17,7 @@ let updated = readme.replace(marker, `<!-- stats-cards-start -->\n${images.join(
 const visualsMarker = /<!-- visuals-start -->[\s\S]*?<!-- visuals-end -->/;
 if (!visualsMarker.test(updated)) throw new Error('Visuals markers missing from README');
 const visuals = [];
-for (const [file, alt] of [['activity.svg', 'Weekly GitHub contribution activity'], ['neural-network.svg', 'Animated neural network']]) {
+for (const [file, alt] of [['activity.svg', 'Monthly GitHub contribution activity']]) {
   const hash = createHash('sha256').update(await readFile(file)).digest('hex').slice(0, 16);
   visuals.push(`<img src="https://raw.githubusercontent.com/${repo}/${branch}/${file}?v=${hash}" width="100%" alt="${alt}"/>`);
 }
