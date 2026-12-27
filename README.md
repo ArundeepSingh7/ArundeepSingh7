@@ -140,14 +140,14 @@ Hybrid content-based and collaborative filtering engine using TF-IDF and cosine 
 
 <!-- stats-cards-start -->
 <img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/stats.svg?v=bb16974a860b1694" height="165" alt="GitHub public stats"/>
-<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/streak.svg?v=04da484d82aba83e" height="165" alt="Contribution streak"/>
-<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/languages.svg?v=4a16de57cb0222c2" height="165" alt="Most used languages"/>
+<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/streak.svg?v=28c0e8295aada83e" height="165" alt="Contribution streak"/>
+<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/languages.svg?v=f2b989276dc2835a" height="165" alt="Most used languages"/>
 <!-- stats-cards-end -->
 
 <br/><br/>
 
 <!-- visuals-start -->
-<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/activity.svg?v=555273ca7c5a8043" width="100%" alt="Monthly GitHub contribution activity"/>
+<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/activity.svg?v=dc1d241b8702ebf1" width="100%" alt="Monthly GitHub contribution activity"/>
 <!-- visuals-end -->
 
 </div>
