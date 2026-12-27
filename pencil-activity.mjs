@@ -65,7 +65,9 @@ for (let i=1; i<=month; i++) {
   let ink='';
   for(let k=0;k<14;k++){
     const off=(k-6.5)*.20;
-    ink+='<path d="'+d+'" transform="translate(0 '+off+')" stroke="'+(k%3===0?'#79563c':'#c87937')+'" stroke-width="'+(k%4===0?'.7':'.38')+'" opacity=".34" stroke-dasharray="4 1 9 2 6 1"/>';
+    const dash=[3+(i*3+k*5)%7,1+(i+k)%3,5+(i*7+k*3)%9,1+(i*2+k)%3];
+    const period=dash.reduce((a,b)=>a+b,0), phase=(i*11+k*7)%period;
+    ink+='<path d="'+d+'" transform="translate(0 '+off+')" stroke="'+(k%3===0?'#79563c':'#c87937')+'" stroke-width="'+(k%4===0?'.7':'.38')+'" opacity=".32" stroke-dasharray="'+dash.join(' ')+'" stroke-dashoffset="'+phase+'"><animate attributeName="stroke-dashoffset" from="'+phase+'" to="'+(phase+period)+'" dur="'+(7+i%4)+'s" repeatCount="indefinite"/></path>';
   }
   strokes+='<g mask="url(#p'+i+')" fill="none" stroke-linecap="round">'+ink+'</g>';
   const area=d+' L'+b+' 240 H'+a+' Z';
@@ -98,14 +100,14 @@ for(let i=0;i<month;i++)for(const t of [0,.25,.5,.75]){
   rotationTimes.push(((i+t)/12).toFixed(5));
 }
 angles.push(40,40);rotationTimes.push(Math.max(.00001,month/12),1);
-const motionSvg='<g><animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="'+keyPoints+'" keyTimes="'+keyTimes+'" path="'+motion+'"/><g><animateTransform attributeName="transform" type="rotate" values="'+angles.join(';')+'" keyTimes="'+rotationTimes.join(';')+'" dur="12s" repeatCount="indefinite"/><path d="M0 0 L-8 -3 L-8 3Z" fill="#a66532"/><path d="M-8 -3 H-25 V3 H-8Z" fill="#dc843c" stroke="#a65a26"/></g></g>';
+const motionSvg='<g><animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="'+keyPoints+'" keyTimes="'+keyTimes+'" path="'+motion+'"/><g><animateTransform attributeName="transform" type="rotate" values="'+angles.join(';')+'" keyTimes="'+rotationTimes.join(';')+'" dur="12s" repeatCount="indefinite"/><g transform="scale(.95)"><path d="M0 0 L-8 -3 L-8 3Z" fill="#a66532"/><path d="M-8 -3 H-25 V3 H-8Z" fill="#dc843c" stroke="#a65a26"/></g></g></g>';
 const svg='<svg xmlns="http://www.w3.org/2000/svg" width="790" height="310" viewBox="0 0 790 310">'+
  defs.replace('</defs>',masks+'</defs>')+
  '<rect x="1" y="1" width="788" height="308" rx="13" fill="#fffaf0" stroke="#cdbda5"/>'+
  '<rect x="1" y="1" width="788" height="308" rx="13" fill="url(#paperShade)"/>'+
  '<rect x="3" y="3" width="784" height="304" rx="11" filter="url(#paper)" opacity=".065"/>'+
  '<rect x="2" y="2" width="786" height="306" fill="url(#paperWeave)" opacity=".6" rx="12"/>'+
- shade+'<g font-family="Georgia,serif"><text x="30" y="34" font-size="23" fill="#74421e">Contribution rhythm · '+year+'</text>'+
+ shade+'<g font-family="Georgia,serif">'+
  '<path d="M30 240 H760" stroke="#c6b398"/>'+strokes+labels+motionSvg+
  grid+'<polygon points="'+shape+'" fill="#d9833b" fill-opacity=".22"/><polygon points="'+shape+'" fill="url(#graphite)" stroke="#c46b27" stroke-width="1.7" filter="url(#rough)"/>'+
  radarLabels+'<text x="30" y="291" font-size="16" fill="#74421e">'+contributions+' contributions</text><text x="230" y="291" font-size="16" fill="#74421e">'+stars+' stars</text></g></svg>\n';
