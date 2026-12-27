@@ -67,7 +67,7 @@ for (let i=1; i<=month; i++) {
     const off=(k-6.5)*.20;
     const dash=[3+(i*3+k*5)%7,1+(i+k)%3,5+(i*7+k*3)%9,1+(i*2+k)%3];
     const period=dash.reduce((a,b)=>a+b,0), phase=(i*11+k*7)%period;
-    ink+='<path d="'+d+'" transform="translate(0 '+off+')" stroke="'+(k%3===0?'#79563c':'#c87937')+'" stroke-width="'+(k%4===0?'.7':'.38')+'" opacity=".32" stroke-dasharray="'+dash.join(' ')+'" stroke-dashoffset="'+phase+'"><animate attributeName="stroke-dashoffset" from="'+phase+'" to="'+(phase+period)+'" dur="'+(7+i%4)+'s" repeatCount="indefinite"/></path>';
+    ink+='<path d="'+d+'" transform="translate(0 '+off+')" stroke="'+(k%3===0?'#79563c':'#c87937')+'" stroke-width="'+(k%4===0?'.7':'.38')+'" opacity=".32" stroke-dasharray="'+dash.join(' ')+'" stroke-dashoffset="'+phase+'"/>';
   }
   strokes+='<g mask="url(#p'+i+')" fill="none" stroke-linecap="round">'+ink+'</g>';
   const area=d+' L'+b+' 240 H'+a+' Z';
@@ -107,8 +107,8 @@ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="790" height="310" view
  '<rect x="1" y="1" width="788" height="308" rx="13" fill="url(#paperShade)"/>'+
  '<rect x="3" y="3" width="784" height="304" rx="11" filter="url(#paper)" opacity=".065"/>'+
  '<rect x="2" y="2" width="786" height="306" fill="url(#paperWeave)" opacity=".6" rx="12"/>'+
- shade+'<g font-family="Georgia,serif">'+
+ shade+'<g font-family="Georgia,serif"><text x="30" y="34" font-size="23" fill="#74421e">Commit Trail</text>'+
  '<path d="M30 240 H760" stroke="#c6b398"/>'+strokes+labels+motionSvg+
- grid+'<polygon points="'+shape+'" fill="#d9833b" fill-opacity=".22"/><polygon points="'+shape+'" fill="url(#graphite)" stroke="#c46b27" stroke-width="1.7" filter="url(#rough)"/>'+
+ grid+'<polygon points="'+shape+'" fill="#d9833b" fill-opacity=".22" stroke="#c46b27" stroke-width="1.7" filter="url(#rough)"/>'+
  radarLabels+'<text x="30" y="291" font-size="16" fill="#74421e">'+contributions+' contributions</text><text x="230" y="291" font-size="16" fill="#74421e">'+stars+' stars</text></g></svg>\n';
 await writeFile('activity.svg',svg);
