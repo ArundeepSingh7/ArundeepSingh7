@@ -24,6 +24,7 @@ async function search(endpoint, query) {
 
 let stars = 0;
 let repos = 0;
+const profile = await get(`/users/${encodeURIComponent(user)}`);
 for (let page = 1; ; page++) {
   const items = await get(`/users/${encodeURIComponent(user)}/repos?type=owner&per_page=100&page=${page}`);
   for (const repo of items) {
@@ -50,11 +51,30 @@ const rows = [
   ['Total Public Issues', issues],
   ['Public Repositories', repos],
 ];
+// Public-data rank estimate, based on the weighted CDF approach in
+// github-readme-stats (MIT): https://github.com/anuraghazra/github-readme-stats
+// Review contributions are omitted because this generator uses public REST data.
+const exponential = x => 1 - 2 ** -x;
+const logarithmic = x => x / (1 + x);
+const score = (2 * exponential(commits / 250) + 3 * exponential(prs / 50)
+  + exponential(issues / 25) + 4 * logarithmic(stars / 50)
+  + logarithmic(profile.followers / 10)) / 11;
+const percentile = 100 * (1 - score);
+const thresholds = [1, 12.5, 25, 37.5, 50, 62.5, 75, 87.5, 100];
+const levels = ['S', 'A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C'];
+const grade = levels[thresholds.findIndex(t => percentile <= t)] || 'C';
+const circumference = 2 * Math.PI * 40;
+const ring = `<g transform="translate(424 105)">
+<circle r="40" fill="none" stroke="#ead5c7" stroke-width="6"/>
+<circle r="40" fill="none" stroke="#d97742" stroke-width="6" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="${circumference}" stroke-dashoffset="${circumference * (1 - score)}"/>
+<text text-anchor="middle" y="8" font-size="26" font-weight="700" fill="#231f20">${grade}</text>
+<title>Estimated public activity rank</title></g>`;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="205" viewBox="0 0 495 205">
 <rect width="495" height="205" rx="5" fill="#f5f1ea"/>
 <g font-family="Segoe UI, Ubuntu, sans-serif" fill="#231f20">
 <text x="25" y="36" font-size="18" font-weight="600" fill="#d97742">${escapeXml(user)}'s GitHub Stats</text>
 ${rows.map(([label, count], i) => `<text x="25" y="${65 + i * 26}" font-size="14">${label}</text><text x="300" y="${65 + i * 26}" font-size="14" font-weight="600">${count}</text>`).join('\n')}
+${ring}
 </g></svg>`;
 await writeFile('stats.svg', svg + '\n');
-console.log(JSON.stringify({ stars, commits, prs, issues, repos }));
+console.log(JSON.stringify({ stars, commits, prs, issues, repos, grade }));
