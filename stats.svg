@@ -3,13 +3,13 @@
 <g font-family="Segoe UI, Ubuntu, sans-serif" fill="#231f20">
 <text x="25" y="36" font-size="18" font-weight="600" fill="#d97742">ArundeepSingh7's GitHub Stats</text>
 <text x="25" y="65" font-size="14">Total Stars Earned</text><text x="300" y="65" font-size="14" font-weight="600">0</text>
-<text x="25" y="91" font-size="14">Public Commits (last year)</text><text x="300" y="91" font-size="14" font-weight="600">41</text>
+<text x="25" y="91" font-size="14">Public Commits (last year)</text><text x="300" y="91" font-size="14" font-weight="600">42</text>
 <text x="25" y="117" font-size="14">Total Public PRs</text><text x="300" y="117" font-size="14" font-weight="600">2</text>
 <text x="25" y="143" font-size="14">Total Public Issues</text><text x="300" y="143" font-size="14" font-weight="600">0</text>
 <text x="25" y="169" font-size="14">Public Repositories</text><text x="300" y="169" font-size="14" font-weight="600">12</text>
 <g transform="translate(424 105)">
 <circle r="40" fill="none" stroke="#ead5c7" stroke-width="6"/>
-<circle r="40" fill="none" stroke="#d97742" stroke-width="6" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="251.32741228718345" stroke-dashoffset="239.27031222116966"/>
+<circle r="40" fill="none" stroke="#d97742" stroke-width="6" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="251.32741228718345" stroke-dashoffset="239.1573867835154"/>
 <text text-anchor="middle" y="8" font-size="26" font-weight="700" fill="#231f20">C</text>
 <title>Estimated public activity rank</title></g>
 </g></svg>
