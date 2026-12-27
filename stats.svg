@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="205" viewBox="0 0 495 205">
+<rect width="495" height="205" rx="5" fill="#f5f1ea"/>
+<g font-family="Segoe UI, Ubuntu, sans-serif" fill="#231f20">
+<text x="25" y="36" font-size="18" font-weight="600" fill="#d97742">ArundeepSingh7's GitHub Stats</text>
+<text x="25" y="65" font-size="14">Total Stars Earned</text><text x="300" y="65" font-size="14" font-weight="600">0</text>
+<text x="25" y="91" font-size="14">Public Commits (last year)</text><text x="300" y="91" font-size="14" font-weight="600">40</text>
+<text x="25" y="117" font-size="14">Total Public PRs</text><text x="300" y="117" font-size="14" font-weight="600">2</text>
+<text x="25" y="143" font-size="14">Total Public Issues</text><text x="300" y="143" font-size="14" font-weight="600">0</text>
+<text x="25" y="169" font-size="14">Public Repositories</text><text x="300" y="169" font-size="14" font-weight="600">12</text>
+</g></svg>
