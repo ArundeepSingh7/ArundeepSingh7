@@ -141,7 +141,7 @@ Hybrid content-based and collaborative filtering engine using TF-IDF and cosine 
 <!-- stats-cards-start -->
 <img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/stats.svg?v=b2fc24f4e0d444de" height="165" alt="GitHub public stats"/>
 <img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/streak.svg?v=1b03d81240901134" height="165" alt="Contribution streak"/>
-<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/languages.svg?v=1c328b7efd65f027" height="165" alt="Most used languages"/>
+<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/languages.svg?v=4c4db592a4dab6c2" height="165" alt="Most used languages"/>
 <!-- stats-cards-end -->
 
 <br/><br/>
