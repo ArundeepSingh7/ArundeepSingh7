@@ -147,7 +147,7 @@ Hybrid content-based and collaborative filtering engine using TF-IDF and cosine 
 <br/><br/>
 
 <!-- visuals-start -->
-<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/activity.svg?v=17833dd994a4c612" width="100%" alt="Monthly GitHub contribution activity"/>
+<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/activity.svg?v=a6f912083f16ea0a" width="100%" alt="Monthly GitHub contribution activity"/>
 <!-- visuals-end -->
 
 </div>
