@@ -140,14 +140,14 @@ Hybrid content-based and collaborative filtering engine using TF-IDF and cosine 
 
 <!-- stats-cards-start -->
 <img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/stats.svg?v=a3d022abda4315ef" height="165" alt="GitHub public stats"/>
-<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/streak.svg?v=7055891021e6dfa2" height="165" alt="Contribution streak"/>
+<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/streak.svg?v=94299d2e4e29089b" height="165" alt="Contribution streak"/>
 <img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/languages.svg?v=4c4db592a4dab6c2" height="165" alt="Most used languages"/>
 <!-- stats-cards-end -->
 
 <br/><br/>
 
 <!-- visuals-start -->
-<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/activity.svg?v=a6f912083f16ea0a" width="100%" alt="Monthly GitHub contribution activity"/>
+<img src="https://raw.githubusercontent.com/ArundeepSingh7/ArundeepSingh7/main/activity.svg?v=967896cb34fa73b3" width="100%" alt="Monthly GitHub contribution activity"/>
 <!-- visuals-end -->
 
 </div>
